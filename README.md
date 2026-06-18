@@ -1,6 +1,6 @@
 # LLM API Experiments
 
-A Python script that calls the Anthropic Claude API across four different prompt types, demonstrating prompt caching and token usage tracking.
+A collection of Python scripts exploring the Anthropic Claude API — from batch prompt experiments to interactive multi-turn conversations.
 
 ## What It Does
 
@@ -21,6 +21,7 @@ Each experiment prints the prompt, Claude's response, and a token usage breakdow
 - **Prompt caching** — the system prompt uses `cache_control: ephemeral`, so the first call writes it to Anthropic's cache and subsequent calls read it at ~10% of normal input cost
 - **Token usage tracking** — reports input, output, cache write, and cache read tokens per call
 - **Deterministic output** — `temperature=0.0` for reproducible results
+- **Multi-turn conversations** — maintains a growing message history so Claude retains context across the full session
 
 ## Setup
 
@@ -36,13 +37,20 @@ Each experiment prints the prompt, Claude's response, and a token usage breakdow
 
 ## Usage
 
+**Run the batch experiments:**
 ```
 python hw4_api.py
 ```
 
+**Start an interactive chat session:**
+```
+python chat.py
+```
+Type messages and press Enter to chat. Claude retains the full conversation history across turns. Type `quit` or `exit` to end the session and see a token usage summary.
+
 ## Model
 
-Defaults to `claude-haiku-4-5` (most cost-effective). To use a more capable model, change the `MODEL` variable in `hw4_api.py`.
+Defaults to `claude-haiku-4-5` (most cost-effective). To use a more capable model, change the `MODEL` variable in either script.
 
 ## Notes
 
